@@ -1,0 +1,227 @@
+#dock-fireworks-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999998;
+    overflow: hidden;
+}
+
+/* ----------------------------------------------------
+   LAUNCH
+---------------------------------------------------- */
+.toon-launch {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: radial-gradient(circle, var(--launch-color) 0%, #000 70%);
+    box-shadow: 0 0 12px var(--launch-color), 0 0 24px var(--launch-color);
+    left: var(--launch-start-x);
+    top: 100%;
+    transform: translate(-50%, -50%);
+    animation: toonLaunchRise 0.8s ease-out forwards;
+}
+
+@keyframes toonLaunchRise {
+    0% {
+        top: 100%;
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: 0.9;
+    }
+    40% {
+        transform: translate(-50%, -50%) scale(1.05) translateX(-4px);
+    }
+    60% {
+        transform: translate(-50%, -50%) scale(0.95) translateX(3px);
+    }
+    100% {
+        left: var(--launch-end-x);
+        top: var(--launch-end-y);
+        opacity: 0.2;
+        transform: translate(-50%, -50%) scale(0.6);
+    }
+}
+
+/* ----------------------------------------------------
+   BURST BASE
+---------------------------------------------------- */
+.toon-burst {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    filter: drop-shadow(0 0 10px rgba(0,0,0,0.4));
+}
+
+/* size multiplier */
+.toon-burst {
+    --burst-size: 1;
+}
+
+/* rings */
+.burst-ring {
+    position: absolute;
+    border-radius: 999px;
+    border: 3px solid var(--burst-color);
+    box-shadow: 0 0 12px var(--burst-color), 0 0 24px var(--burst-color);
+    opacity: 0;
+}
+
+.outer-ring {
+    width: calc(80px * var(--burst-size));
+    height: calc(80px * var(--burst-size));
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    animation: burstOuter 0.9s ease-out forwards;
+}
+
+.inner-ring {
+    width: calc(45px * var(--burst-size));
+    height: calc(45px * var(--burst-size));
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    animation: burstInner 0.9s ease-out forwards;
+}
+
+/* core */
+.burst-core {
+    position: absolute;
+    width: calc(22px * var(--burst-size));
+    height: calc(22px * var(--burst-size));
+    border-radius: 999px;
+    background: radial-gradient(circle, var(--burst-color) 0%, rgba(0,0,0,0.2) 70%);
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0;
+    animation: burstCore 0.9s ease-out forwards;
+}
+
+/* shockwave (finale only) */
+.burst-shockwave {
+    position: absolute;
+    width: calc(110px * var(--burst-size));
+    height: calc(110px * var(--burst-size));
+    border-radius: 999px;
+    border: 2px solid rgba(255,255,255,0.9);
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0.7;
+    box-shadow: 0 0 18px rgba(255,255,255,0.9);
+    animation: burstShockwave 0.9s ease-out forwards;
+}
+
+/* ----------------------------------------------------
+   BURST SHAPES
+---------------------------------------------------- */
+.toon-burst.burst-star .outer-ring {
+    clip-path: polygon(
+        50% 0%, 61% 35%, 98% 35%, 68% 57%,
+        79% 91%, 50% 70%, 21% 91%, 32% 57%,
+        2% 35%, 39% 35%
+    );
+}
+
+.toon-burst.burst-flower .outer-ring {
+    clip-path: path("M50 5 C65 5, 80 20, 80 35 C95 35, 95 50, 80 50 C80 65, 65 80, 50 80 C35 80, 20 65, 20 50 C5 50, 5 35, 20 35 C20 20, 35 5, 50 5 Z");
+}
+
+.toon-burst.burst-circle .outer-ring {
+    clip-path: circle(50% at 50% 50%);
+}
+
+/* ----------------------------------------------------
+   SPARKLES
+---------------------------------------------------- */
+.toon-sparkle {
+    position: absolute;
+    width: calc(6px * var(--sparkle-size));
+    height: calc(6px * var(--sparkle-size));
+    background: radial-gradient(circle, var(--sparkle-color) 0%, #ffffff 60%, transparent 100%);
+    border-radius: 999px;
+    pointer-events: none;
+    opacity: 0;
+    animation: sparkleDrift var(--sparkle-life) ease-out forwards;
+}
+
+@keyframes sparkleDrift {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.6);
+    }
+    15% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform:
+            translate(calc(-50% + var(--sparkle-dx)), calc(-50% + var(--sparkle-dy)))
+            scale(0.2);
+    }
+}
+
+/* ----------------------------------------------------
+   ANIMATIONS
+---------------------------------------------------- */
+@keyframes burstOuter {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.2) rotate(0deg);
+    }
+    40% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.05) rotate(3deg);
+    }
+    70% {
+        transform: translate(-50%, -50%) scale(0.95) rotate(-2deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.1) rotate(0deg);
+    }
+}
+
+@keyframes burstInner {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.1);
+    }
+    40% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.0);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.6);
+    }
+}
+
+@keyframes burstCore {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.2);
+    }
+    30% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.0);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.4);
+    }
+}
+
+@keyframes burstShockwave {
+    0% {
+        opacity: 0.9;
+        transform: translate(-50%, -50%) scale(0.4);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.4);
+    }
+}
